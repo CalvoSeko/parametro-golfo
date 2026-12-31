@@ -45,6 +45,9 @@ def main():
         dest.parent.mkdir(parents=True, exist_ok=True)
         if rel == "assets/tokenizer.json":
             path = HERE.parents[1] / "tokenizer/spanislm-16k-baseline/tokenizer.json"
+        elif rel in {f"scores/{cut}.json" for cut in PINS}:
+            # The leaderboard treats any bare ck_NNN.json as raw lm-eval data.
+            path = src / "scores" / ("manifest-" + Path(rel).name)
         elif rel in {f"assets/{cut}/{f}" for cut in PINS for f in ("config.json", "modeling_w7ngj.py")}:
             subpath = rel.removeprefix("assets/")
             if args.hub:
