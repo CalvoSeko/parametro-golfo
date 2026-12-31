@@ -48,16 +48,13 @@ python -m pip install 'lm_eval[hf]==0.4.13' 'transformers==4.57.6' 'datasets<4.5
 python leaderboard/verificar.py leaderboard/envios/2026-S53/frases-compuerta-s101 --codigo-revisado --todos --lote 2
 ```
 
-El verificador sustituye el tokenizador por el oficial y usa `prefix_token_id=1`. Para repetir la prueba con la exportación original de dos ficheros, vuelve a la rama del código. Descarga el [paquete de reproducción y los dos registros de ajuste](https://github.com/CalvoSeko/parametro-golfo/releases/tag/minigolfo-frases-compuerta-s101). El primer bloque comprueba los resultados, la configuración, las medias móviles y las huellas sin ejecutar el modelo.
+El verificador sustituye el tokenizador por el oficial y usa `prefix_token_id=1`. Para repetir la prueba con la exportación original de dos ficheros, vuelve a la rama del código. El primer bloque reconstruye la receta con el tokenizador del proyecto, el código y las cinco configuraciones públicas. Verifica los resultados y las huellas de ambas medias móviles sin ejecutar el modelo. Los dos archivos `historial-ck_*.json` contienen las pérdidas y la norma del gradiente de cada paso. No incluyen pesos ni ejemplos de entrenamiento.
 
 ```bash
 EXP=experimentos/frases-compuerta-s101
 D=resultados/frases-s101
-mkdir -p "$D"
-gh release download minigolfo-frases-compuerta-s101 --repo CalvoSeko/parametro-golfo --dir "$D"
-echo "7bc7c4c8a53980f1f90a5655c4fd1e81f3cba5155d42ec8f8a7877f95f5e6227  $D/golfo-gated-model.zip" | sha256sum -c -
-python -m zipfile -e "$D/golfo-gated-model.zip" "$D/kit"
-python "$EXP/verify_release.py" --kit "$D/kit" --results "$EXP" --archive "$D/golfo-gated-model.zip" --fits "$D"
+python "$EXP/assemble.py" --out "$D/kit"
+python "$EXP/verify_release.py" --kit "$D/kit" --results "$EXP"
 python "$EXP/prepare_hub.py" --kit "$D/kit" --out "$D/hub"
 python "$EXP/test_hub.py" --kit "$D/kit" --hub "$D/hub"
 ```

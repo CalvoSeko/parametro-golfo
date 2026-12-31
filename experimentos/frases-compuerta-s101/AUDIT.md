@@ -1,16 +1,16 @@
 # Cómo comprobar los cinco cortes del minigolfo
 
-Ejecuta estos comandos desde el directorio de los scripts. `KIT` contiene el ZIP extraído, `RAW` contiene los JSON originales de lm-eval y `LOGS` contiene `gate-ck_025.json` y `gate-ck_050.json`.
+Ejecuta estos comandos desde el directorio de los scripts. `KIT` contiene la receta preparada con `assemble.py`, `RAW` contiene los JSON originales de lm-eval y `LOGS` contiene `gate-ck_025.json` y `gate-ck_050.json`.
 
 ## Comprobar la evidencia sin GPU ni red
 
 Con Python 3.12 basta para verificar las huellas SHA-256, los 600 documentos por corte, la versión del examen, el prefijo EOS 1, los pesos de cada idioma y las medias móviles de la compuerta.
 
 ```bash
-python verify_release.py --kit KIT --results RAW --archive ARCHIVO.zip --fits LOGS
+python verify_release.py --kit KIT --results RAW
 ```
 
-`--archive` y `--fits` son opcionales. Para comprobar también los archivos de un modelo reconstruido, añade `--models MODELOS --cut ck_100`. El valor esperado del último corte es **0,940892941492 BPB**. Este paso recalcula la puntuación a partir de los JSON originales. La verificación independiente del modelo requiere volver a ejecutar lm-eval.
+`--archive` y `--fits` son opcionales y se aplican si conservas el ZIP original o los registros completos de un ajuste propio. Para comprobar también los archivos de un modelo reconstruido, añade `--models MODELOS --cut ck_100`. El valor esperado del último corte es **0,940892941492 BPB**. Este paso recalcula la puntuación a partir de los JSON originales. La verificación independiente del modelo requiere volver a ejecutar lm-eval.
 
 ## Repetir el ajuste de la compuerta
 
