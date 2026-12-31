@@ -12,7 +12,7 @@
   "Se penalizan los pares incompatibles con las fusiones BPE que no se han observado en el prefijo de entrenamiento.",
   "Una compuerta regula la temperatura, la repetición y la mezcla de frases desde el corte del 50 %. Se ajustó en dos lecturas separadas de 1.024 filas a partir de las filas 191.232 y 382.464, con numeración desde cero. Cada lectura sigue al corte congelado correspondiente y no se reinicia en cero. Se solicita revisión de esta interpretación de la regla de orden."
  ],
- "codigo": "https://github.com/CalvoSeko/parametro-golfo/commit/f193bb7e13d4647cf36e8406d401e1b2b3eeafb1",
+ "codigo": "https://github.com/CalvoSeko/parametro-golfo/commit/853c779a5ab7359ca833faa40084409f7aded075",
  "pesos": {
   "repo": "calvoseko/minigolfo-frases-compuerta-s101",
   "revision": "0e4ca9cbc8262019cdfe802761550058a1fb56ed"
